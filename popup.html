@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            width: 400px;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 22px;
+            color: #34495e;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            font-size: 14px;
+            color: #34495e;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #ffffff;
+            color: #2c3e50;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border: 1px solid #3498db;
+            box-shadow: 0 0 8px rgba(52, 152, 219, 0.2);
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        #runButton {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+            font-weight: 500;
+        }
+        
+        #runButton:hover {
+            background: #2980b9;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+        
+        #runButton:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .status {
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+            min-height: 20px;
+        }
+        
+        .loading {
+            color: #3498db;
+            animation: pulse 1.5s infinite;
+        }
+        
+        .success {
+            color: #27ae60;
+        }
+        
+        .error {
+            color: #e74c3c;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .results {
+            margin-top: 25px;
+            max-height: 400px;
+            overflow-y: auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            border: 1px solid #ecf0f1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary {
+            margin-bottom: 20px;
+        }
+        
+        .summary h3 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+
+        
+        .source-info {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 8px;
+            font-size: 13px;
+            border: 1px solid #bdc3c7;
+        }
+        
+        .source-info h3 {
+            color: #34495e;
+            font-weight: 600;
+            margin-top: 0;
+        }
+        
+        .examples {
+            margin-bottom: 15px;
+            font-size: 11px;
+            color: #7f8c8d;
+            line-height: 1.4;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 PolyTutor</h1>
+        
+        <div class="input-group">
+            <label for="queryInput">Ask me anything:</label>
+            <input type="text" id="queryInput" placeholder="e.g., What's happening in AI today? Weather in London? Quantum computing basics?" />
+        </div>
+        
+        <div class="examples">
+            <small>Examples:</small><br>
+            <small>• "Latest news about climate change"</small><br>
+            <small>• "Weather forecast for Tokyo"</small><br>
+            <small>• "How does machine learning work?"</small>
+        </div>
+        
+        <div class="button-group">
+            <button id="runButton">🚀 Run Agent</button>
+        </div>
+        
+        <div id="status" class="status"></div>
+        
+        <div id="results" class="results">
+            <div id="sourceInfo" class="source-info">
+                <h3>📡 Data Source</h3>
+                <div id="sourceContent"></div>
+            </div>
+            <div id="summarySection" class="summary">
+                <h3>📚 Summary</h3>
+                <div id="summaryContent"></div>
+            </div>
+        </div>
+        
+
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

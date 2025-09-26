@@ -1,0 +1,10 @@
+<!-- Simple SVG icon for the extension -->
+<svg width="128" height="128" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" fill="#667eea" rx="20"/>
+  <circle cx="64" cy="50" r="25" fill="white" stroke="#4CAF50" stroke-width="3"/>
+  <circle cx="56" cy="45" r="3" fill="#333"/>
+  <circle cx="72" cy="45" r="3" fill="#333"/>
+  <path d="M 52 58 Q 64 68 76 58" stroke="#333" stroke-width="2" fill="none"/>
+  <rect x="30" y="85" width="68" height="8" fill="white" rx="4"/>
+  <rect x="35" y="100" width="58" height="6" fill="#FFD700" rx="3"/>
+</svg>
